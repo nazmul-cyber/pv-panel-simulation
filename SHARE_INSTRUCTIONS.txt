@@ -1,0 +1,129 @@
+HOW TO SHARE THIS PV PANEL SIMULATION SOFTWARE
+================================================
+
+You have two main things to share:
+
+1. The STANDALONE .EXE (portable Windows app) - for running without Python
+2. The SOURCE CODE (Python + OOP + GUI) - for the assignment requirements
+
+────────────────────────────────────────────────
+OPTION 1: Share the Portable .exe (Recommended for easy running)
+────────────────────────────────────────────────
+
+The built app is here:
+C:\Users\User\pv-panel-simulation\dist\PV_Panel_Simulation\
+
+This folder contains:
+- PV_Panel_Simulation.exe (main program)
+- Run_PV_Simulation.bat (easy double-click launcher)
+- _internal folder (all required libraries)
+
+HOW TO PACKAGE FOR SHARING:
+
+Method A - Quick Zip (easiest):
+1. Open File Explorer and go to:
+   C:\Users\User\pv-panel-simulation\dist\
+
+2. Right-click the folder named "PV_Panel_Simulation"
+3. Choose "Send to" → "Compressed (zipped) folder"
+4. Rename the zip to something clear, e.g.:
+   PV_Panel_Simulation_Portable.zip
+
+5. Upload the zip to:
+   - Google Drive
+   - OneDrive
+   - University submission portal
+   - Or send the download link via email/WhatsApp
+
+Method B - Using PowerShell (cleaner zip):
+Run this in PowerShell:
+
+cd $env:USERPROFILE\pv-panel-simulation\dist
+Compress-Archive -Path .\PV_Panel_Simulation -DestinationPath "$env:USERPROFILE\Desktop\PV_Panel_Simulation_Portable.zip" -Force
+
+The zip will appear on your Desktop.
+
+IMPORTANT NOTES FOR RECIPIENTS:
+- They need Windows 10 or 11.
+- Just unzip and double-click "Run_PV_Simulation.bat"
+- First run may take 5-15 seconds (antivirus scan is common with PyInstaller apps)
+- If Windows Defender blocks it, click "More info" → "Run anyway"
+
+File size: ~185 MB (because of PyQt6 and matplotlib libraries)
+
+────────────────────────────────────────────────
+OPTION 2: Make a Real Installer (.exe Setup)
+────────────────────────────────────────────────
+
+For a more professional "installable" feel (Program Files + shortcuts + uninstaller):
+
+1. Download free Inno Setup: https://jrsoftware.org/isinfo.php
+2. Open the file:
+   C:\Users\User\pv-panel-simulation\PV_Panel_Simulation_Installer.iss
+3. In Inno Setup, click "Compile" (or press F9)
+4. The installer will be created in:
+   C:\Users\User\pv-panel-simulation\Output\PV_Panel_Simulation_Setup.exe
+
+Share this Setup.exe instead of the portable folder. It will install the app properly.
+
+────────────────────────────────────────────────
+OPTION 3: Share the Source Code (Required for Assignment)
+────────────────────────────────────────────────
+
+For the assignment you probably also need to submit the Python code (simulator.py + app.py).
+
+Clean source package (recommended):
+
+1. Copy the entire project folder:
+   C:\Users\User\pv-panel-simulation
+
+2. Delete these before zipping (to make it smaller and clean):
+   - .venv folder (very big, not needed)
+   - dist folder (the built exe)
+   - __pycache__ folders
+
+3. Zip the remaining folder and name it:
+   PV_Panel_Simulation_Source_Code.zip
+
+This contains:
+- app.py (PyQt6 GUI)
+- simulator.py (OOP + all calculations)
+- build_exe.py (how you made the exe)
+- example_usage.py
+- sample_data.csv
+- requirements.txt
+- README.md (with full documentation)
+- PV_Panel_Simulation_Installer.iss
+
+────────────────────────────────────────────────
+RECOMMENDED FOR ASSIGNMENT SUBMISSION
+────────────────────────────────────────────────
+
+Submit / share BOTH:
+
+A. PV_Panel_Simulation_Portable.zip   ← So teacher can run it easily
+B. PV_Panel_Simulation_Source_Code.zip ← Shows Python code + OOP + GUI
+
+Also mention in your report/submission:
+- The GUI was made with PyQt6
+- Core simulation logic is in simulator.py as a proper class (OOP)
+- You can rebuild the exe using build_exe.py + PyInstaller
+
+────────────────────────────────────────────────
+TIPS
+────────────────────────────────────────────────
+
+- Google Drive or OneDrive links are best (185 MB zip is too big for normal email)
+- If uploading to university portal, check the maximum file size
+- Test the zip yourself on another computer or VM before submitting
+- Add a small text file called "Instructions.txt" inside the zip if you want:
+  "Double click Run_PV_Simulation.bat to start the program."
+
+You are ready to share!
+
+If you want me to:
+- Automatically create both clean zips on your Desktop right now
+- Add a nice Instructions.txt inside the portable zip
+- Prepare a single combined submission folder
+
+Just tell me and I'll do it immediately.
